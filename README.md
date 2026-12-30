@@ -8,8 +8,9 @@ The video and action streams never read geometry tokens, so we can remove the ge
 
 - ✅ [Paper on arXiv](https://arxiv.org/abs/2612.21728)
 - ✅ [Inference code](#inference) and [closed-loop evaluation](docs/evaluation.md)
-- ✅ [LIBERO checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO) (private)
-- ✅ [RoboTwin checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin) (private)
+- ✅ [LIBERO checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO)
+- ✅ [RoboTwin checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin)
+- ✅ [RoboTwin-Clean checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin-Clean)
 - ⏳ Training data
 
 ## Setup
@@ -44,13 +45,14 @@ huggingface-cli download Wan-AI/Wan2.1-T2V-1.3B --include 'google/umt5-xxl/*' \
   --local-dir "$DIFFSYNTH_MODEL_BASE_PATH/Wan-AI/Wan2.1-T2V-1.3B"
 ```
 
-Sign in with an authorized Hugging Face account and download `policy.pt` and its
-matching `dataset_stats.json` for your benchmark. Save both files in the local directory below.
+Download `policy.pt` and `dataset_stats.json` from the same Hugging Face folder.
+Save both files in the corresponding local directory below.
 
 | Benchmark | Hugging Face | Local directory |
 | --- | --- | --- |
 | LIBERO and LIBERO-Plus | [LIBERO](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO) | `checkpoints/libero/` |
 | RoboTwin 2.0 | [RoboTwin](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin) | `checkpoints/robotwin/` |
+| RoboTwin 2.0 (Clean-to-Random) | [RoboTwin-Clean](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin-Clean) | `checkpoints/robotwin-clean/` |
 
 ## Inference
 

@@ -102,6 +102,21 @@ Random trials). The policy executes up to 32 actions per observation. Clean
 uses `demo_clean` with seen instructions; Random uses `demo_randomized` with
 unseen instructions.
 
+### Clean-to-Random
+
+The [RoboTwin-Clean checkpoint](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin-Clean)
+uses only Clean demonstrations. Evaluate it on both conditions with its own
+`dataset_stats.json`, not the one from `RoboTwin/`:
+
+```bash
+python -m auxgeowam.eval_robotwin --root "$ROBOTWIN_ROOT" \
+  --checkpoint checkpoints/robotwin-clean/policy.pt \
+  --stats checkpoints/robotwin-clean/dataset_stats.json \
+  --task all --phase both --trials 100 --output results/robotwin-clean.json
+```
+
+### Scene selection
+
 By default the simulator checks candidate scenes with its expert, starting at
 4,300,000 for each task and phase. Accepted scenes can vary with simulator and
 planner versions. To replay an existing fixed bank, pass `--manifests /path/to/manifests`
