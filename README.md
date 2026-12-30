@@ -8,7 +8,8 @@ The video and action streams never read geometry tokens, so we can remove the ge
 
 - ✅ [Paper on arXiv](https://arxiv.org/abs/2612.21728)
 - ✅ [Inference code](#inference) and [closed-loop evaluation](docs/evaluation.md)
-- ⏳ Model checkpoints
+- ✅ [LIBERO checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO) (private)
+- ⏳ RoboTwin checkpoint
 - ⏳ Training data
 
 ## Setup
@@ -43,9 +44,9 @@ huggingface-cli download Wan-AI/Wan2.1-T2V-1.3B --include 'google/umt5-xxl/*' \
   --local-dir "$DIFFSYNTH_MODEL_BASE_PATH/Wan-AI/Wan2.1-T2V-1.3B"
 ```
 
-**AuxGeoWAM checkpoints are not yet published.** The examples below require a trusted
-policy `.pt` file and its matching `dataset_stats.json`. The shared Wan files alone
-are not a policy. LIBERO-Plus uses the LIBERO policy without adaptation.
+For LIBERO and LIBERO-Plus, sign in with an authorized Hugging Face account and
+download `policy.pt` and `dataset_stats.json` from the [AuxGeoWAM model repository](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO).
+Save both files in `checkpoints/libero/`. LIBERO-Plus uses the same policy without adaptation.
 
 ## Inference
 
