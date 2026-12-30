@@ -1,0 +1,17 @@
+-r requirements.txt
+torch==2.7.1
+torchvision==0.22.1
+mujoco==3.3.2
+robosuite==1.4.0
+robomimic==0.2.0
+bddl==1.0.1
+gym==0.25.2
+easydict==1.9
+future==1.0.0
+matplotlib==3.8.4
+opencv-python==4.11.0.86
+transforms3d==0.4.2
+scipy==1.15.3
+scikit-image==0.25.2
+Wand==0.6.13
+thop==0.1.1.post2209072238
