@@ -11,7 +11,7 @@ The video and action streams never read geometry tokens, so we can remove the ge
 - ✅ [LIBERO checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO)
 - ✅ [RoboTwin checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin)
 - ✅ [RoboTwin-Clean checkpoint on Hugging Face](https://huggingface.co/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin-Clean)
-- ⏳ Training data
+- ✅ [Training data on Hugging Face](https://huggingface.co/datasets/AaronFengZY24/AuxGeoWAM)
 
 ## Setup
 
@@ -84,6 +84,20 @@ orientation, resizing, state normalization, and conversion back to simulator act
 | RoboTwin 2.0 | Head, left wrist, right wrist | `joint_action["vector"]` | `32 × 14` absolute joint and gripper targets |
 
 See the [evaluation guide](docs/evaluation.md) for simulator installation, single-task examples, and full benchmark commands.
+
+## Training data
+
+The demonstrations use LeRobot v2.1. Each optional `depths/` archive contains
+HDF5 files with ground-truth depth and camera calibration for each episode.
+You do not need the training data for inference.
+
+| Dataset | Episodes | Cameras | Resolution (H × W) | Depth |
+| --- | ---: | ---: | --- | --- |
+| [LIBERO](https://huggingface.co/datasets/AaronFengZY24/AuxGeoWAM/tree/main/LIBERO) | 1,995 | 2 | 512 × 512 | float32, metres |
+| [RoboTwin 2.0](https://huggingface.co/datasets/AaronFengZY24/AuxGeoWAM/tree/main/RoboTwin) | 27,500 | 3 | 240 × 320 | uint16, millimetres |
+
+See the dataset card for [download and extraction instructions](https://huggingface.co/datasets/AaronFengZY24/AuxGeoWAM#download-and-extract)
+and [camera conventions and frame alignment](https://huggingface.co/datasets/AaronFengZY24/AuxGeoWAM#geometry-and-frame-alignment).
 
 ## Citation
 
